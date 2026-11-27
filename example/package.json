@@ -21,8 +21,8 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@fullstackcraftllc/codevideo-ide-react": "^0.0.186",
-    "@fullstackcraftllc/codevideo-types": "^2.8.1",
+    "@fullstackcraftllc/codevideo-ide-react": "^0.0.187",
+    "@fullstackcraftllc/codevideo-types": "^2.9.0",
     "@monaco-editor/react": "4.7.0",
     "@radix-ui/themes": "^3.2.1",
     "firacode": "6.2.0",
