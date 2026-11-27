@@ -1,3 +1,4 @@
+import { stripSpeechTags } from '@fullstackcraftllc/codevideo-types';
 import { debugLog, debugWarn } from './debugLog.js';
 // import { KokoroTTS } from "kokoro-js";
 const model_id = "onnx-community/Kokoro-82M-v1.0-ONNX";
@@ -75,7 +76,9 @@ export const speakText = async (text: string, volume: number, mp3Url?: string): 
         body: JSON.stringify({
           model: "model",
           voice: "af_sky",
-          input: text,
+          // Audio tags like [whispers] direct ElevenLabs v3+ voices; any other
+          // voice would read them out, so they're left out here.
+          input: stripSpeechTags(text),
           response_format: "mp3",
           speed: 1.1
         })
@@ -183,7 +186,7 @@ export const speakTextFallback = async (text: string, volume: number, mp3Url?: s
     const speechSynthesis = window.speechSynthesis;
 
     // Create a new SpeechSynthesisUtterance object
-    const utterance = new SpeechSynthesisUtterance(text);
+    const utterance = new SpeechSynthesisUtterance(stripSpeechTags(text));
     // Set the volume
     utterance.volume = volume;
     // Store reference to current utterance
